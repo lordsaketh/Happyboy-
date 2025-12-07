@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Roopitha – Our Real Sky 💫</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at top,#2b0a3d,#050008 70%);
+      font-family: system-ui, -apple-system, "Poppins", sans-serif;
+      color:#fff;
+      overflow:hidden;
+    }
+
+    .poster-wrap {
+      width: min(92vw,420px);
+      background:#fff;
+      border-radius:22px;
+      padding:18px 16px 20px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.45);
+      position: relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+    }
+
+    .gold-frame {
+      border-radius:18px;
+      padding:14px 12px 16px;
+      width:100%;
+      background: linear-gradient(135deg,#d4af37,#f7e39c,#b4902a);
+    }
+
+    .inner{
+      background: radial-gradient(circle at top,#1a0528,#050008 70%);
+      border-radius:14px;
+      padding:14px 10px 16px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      position:relative;
+      overflow:visible;
+    }
+
+    .clock{
+      position:absolute;
+      top:10px;
+      right:12px;
+      width:46px;height:46px;border-radius:50%;
+      background:#fff;border:3px solid #d4af37;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      font-weight:700;color:#111;font-size:13px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    }
+    .clock span{ font-size:10px; margin-top:-2px; }
+
+    .heart-holder{ width:260px;height:240px; display:flex; align-items:center; justify-content:center; position:relative; }
+    canvas{ display:block; background:transparent; width:260px; height:240px; border-radius:8px; }
+
+    .title{
+      margin-top:4px; font-size:26px; font-weight:800;
+      background:linear-gradient(90deg,#f7e39c,#ffd36a,#d4af37);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      opacity:0; transform:translateY(12px); transition:0.9s ease; z-index:3;
+    }
+    .subtitle{ font-size:12.5px; letter-spacing:0.6px; opacity:0; transform:translateY(10px); transition:1s ease; text-align:center; z-index:3;}
+    .date{ font-size:11px; opacity:0; transform:translateY(10px); transition:1s ease; letter-spacing:1px; z-index:3;}
+    .show .title, .show .subtitle, .show .date { opacity:1; transform:translateY(0); }
+
+    .download-btn{
+      margin-top:10px;
+      background:linear-gradient(135deg,#ffd36a,#d4af37);
+      color:#111;border:none;padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.35); transition:0.25s ease;
+      opacity:0; transform:translateY(10px);
+    }
+    .show .download-btn{ opacity:1; transform:translateY(0); }
+    .download-btn:active{ transform:scale(.96); }
+
+    .reveal-overlay{
+      position:absolute; inset:0; display:flex; justify-content:center; align-items:center;
+      backdrop-filter: blur(6px); background: rgba(0,0,0,0.55); z-index:6; border-radius:22px;
+    }
+    .reveal-btn{
+      background:linear-gradient(135deg,#ffd36a,#d4af37); color:#111; border:none; padding:16px 28px;
+      font-size:16px; font-weight:800; border-radius:999px; cursor:pointer; box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .balloon{
+      position:absolute;
+      bottom:-62px;
+      width:34px;
+      height:44px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:#111;
+      border-radius:50% 50% 45% 45%;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      z-index:20;
+      transform-origin:center bottom;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp{
+      to { transform: translateY(-170vh) scale(.96); opacity:0; }
+    }
+    .balloon::after{
+      content:"";
+      position:absolute;
+      bottom:-10px;
+      left:50%;
+      width:1px;
+      height:18px;
+      background: rgba(255,255,255,0.12);
+      transform:translateX(-50%);
+    }
+    .group-love{ background: radial-gradient(circle at 30% 30%, #ffd1dc, #ff4f81); }
+    .group-name{ background: radial-gradient(circle at 30% 30%, #fff1b8, #ffd36a); }
+
+    @media (max-width:420px){
+      .balloon{ width:30px; height:40px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poster-wrap" id="poster">
+    <div class="clock">12<span>AM</span></div>
+
+    <div class="gold-frame">
+      <div class="inner" id="cinema">
+        <div class="heart-holder">
+          <canvas id="stars" width="260" height="240"></canvas>
+        </div>
+
+        <div class="title">ROOPITHA</div>
+        <div class="subtitle">The Night My Universe Found Its Star</div>
+        <div class="date">9 DECEMBER 2004 · INDIA</div>
+
+        <button class="download-btn" id="downloadBtn">View Real Sky 💫</button>
+      </div>
+    </div>
+
+    <div class="reveal-overlay" id="overlay">
+      <button class="reveal-btn" id="revealBtn">Tap to Reveal ✨</button>
+    </div>
+  </div>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+const W = canvas.width;
+const H = canvas.height;
+
+const heartPoints = [];
+for (let t=0; t < Math.PI*2; t += 0.12) {
+  const x = 130 + 90 * Math.pow(Math.sin(t), 3);
+  const y = 120 - (70 * Math.cos(t) - 30 * Math.cos(2*t) - 15 * Math.cos(3*t));
+  heartPoints.push({x, y});
+}
+
+const stars = heartPoints.map(p => ({
+  x: p.x + (Math.random()*6 - 3),
+  y: p.y + (Math.random()*6 - 3),
+  a: Math.random()*Math.PI*2,
+  r: 1 + Math.random()*1.4
+}));
+
+for (let i=0;i<30;i++){
+  stars.push({
+    x: Math.random()*W,
+    y: Math.random()*H,
+    a: Math.random()*Math.PI*2,
+    r: 0.6 + Math.random()*1.2
+  });
+}
+
+const shootingStars = [];
+
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  const grad = ctx.createRadialGradient(130,120,20,130,120,160);
+  grad.addColorStop(0,"rgba(255,120,200,0.28)");
+  grad.addColorStop(0.45,"rgba(120,80,255,0.18)");
+  grad.addColorStop(1,"rgba(0,0,0,0)");
+
+  ctx.save();
+  ctx.beginPath();
+  heartPoints.forEach((p,i)=> i===0? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+  ctx.closePath();
+  ctx.clip();
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+
+  stars.forEach(s => {
+    s.a += 0.035;
+    const glow = 0.5 + Math.sin(s.a)*0.45;
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255,215,140,${Math.max(0,glow)})`;
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  if (Math.random() < 0.04) {
+    shootingStars.push({
+      x: Math.random()*80 + 10,
+      y: Math.random()*60 + 10,
+      vx: 6 + Math.random()*5,
+      vy: 2 + Math.random()*3,
+      life: 28
+    });
+  }
+
+  for (let i = shootingStars.length-1; i>=0; i--){
+    const s = shootingStars[i];
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(s.x - s.vx*4, s.y - s.vy*4);
+    ctx.strokeStyle = "rgba(255,255,255,0.9)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(s.x - s.vx*10, s.y - s.vy*10);
+    ctx.strokeStyle = "rgba(255,215,180,0.12)";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    s.x += s.vx;
+    s.y += s.vy;
+    s.life--;
+    if (s.life <= 0) shootingStars.splice(i,1);
+  }
+
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+const revealBtn = document.getElementById("revealBtn");
+const overlay = document.getElementById("overlay");
+const cinema = document.getElementById("cinema");
+const poster = document.getElementById("poster");
+
+revealBtn.addEventListener("click", () => {
+  overlay.style.display = "none";
+  cinema.classList.add("show");
+  startBalloonsSequence();
+});
+
+const loveLetters = ["L","O","V","E","Y","O","U"];
+const nameLetters = ["R","O","O","P","I","T","H","A"];
+let loveIndex = 0;
+let nameIndex = 0;
+
+function createBalloon(letter, group, leftPx){
+  const b = document.createElement("div");
+  b.className = "balloon " + (group === "love" ? "group-love" : "group-name");
+  b.textContent = letter;
+  const posterRect = poster.getBoundingClientRect();
+  const left = Math.max(posterRect.left + 10, Math.min(leftPx, posterRect.right - 44));
+  b.style.left = left + "px";
+  const bottomOffset = (window.innerHeight - posterRect.bottom) + 8;
+  b.style.bottom = bottomOffset + "px";
+  const dur = 5800 + Math.floor(Math.random()*600);
+  b.style.animationDuration = dur + "ms";
+  document.body.appendChild(b);
+  setTimeout(()=> {
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+  }, dur + 300);
+}
+
+function computePositions(count){
+  const rect = poster.getBoundingClientRect();
+  const start = rect.left + 18;
+  const usable = Math.max(120, rect.width - 36);
+  const positions = [];
+  if (count === 1) {
+    positions.push(start + usable/2);
+    return positions;
+  }
+  for (let i=0;i<count;i++){
+    const pos = start + (i / (count - 1)) * usable;
+    positions.push(pos);
+  }
+  return positions;
+}
+
+function startBalloonsSequence(){
+  const lovePositions = computePositions(loveLetters.length);
+  const namePositions = computePositions(nameLetters.length);
+
+  const loveInterval = setInterval(() => {
+    if (loveIndex >= loveLetters.length){
+      clearInterval(loveInterval);
+      loveIndex = 0;
+      setTimeout(() => {
+        startNameSequence(namePositions);
+      }, 5000);
+      return;
+    }
+    const left = lovePositions[loveIndex] + (Math.random()*12 - 6);
+    createBalloon(loveLetters[loveIndex], "love", left);
+    loveIndex++;
+  }, 700);
+}
+
+function startNameSequence(namePositions){
+  const nameInterval = setInterval(() => {
+    if (nameIndex >= nameLetters.length){
+      clearInterval(nameInterval);
+      return;
+    }
+    const left = namePositions[nameIndex] + (Math.random()*12 - 6);
+    createBalloon(nameLetters[nameIndex], "name", left);
+    nameIndex++;
+  }, 700);
+}
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  window.open(
+    "https://absolute-amaranth-7tx1pp2qmc-vzhvbldjhh.edgeone.dev/Add%20a%20little%20bit%20of%20body%20text_20251207_123505_0000.png",
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
